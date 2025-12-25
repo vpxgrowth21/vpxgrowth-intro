@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VPxGrowth builds project-specific real estate sales pages that improve inquiry quality. We do not run ads or sell leads.">
+    <meta name="robots" content="index, follow">
+    <title>VPxGrowth | Real Estate Sales Pages That Improve Inquiry Quality</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #0f172a;
+            --color-secondary: #1e293b;
+            --color-accent: #2563eb;
+            --color-accent-dark: #1d4ed8;
+            --color-text: #1e293b;
+            --color-text-secondary: #475569;
+            --color-text-muted: #64748b;
+            --color-background: #ffffff;
+            --color-surface: #f8fafc;
+            --color-surface-alt: #f1f5f9;
+            --color-border: #e2e8f0;
+            --color-border-light: #f1f5f9;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --max-width: 720px;
+            --max-width-wide: 960px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2.5rem;
+            --spacing-xl: 4rem;
+            --spacing-xxl: 6rem;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.25s ease;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--color-text);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .container-wide {
+            max-width: var(--max-width-wide);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Header */
+        .header {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 100;
+            transition: all var(--transition-normal);
+        }
+
+        .header.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            text-decoration: none;
+            transition: opacity var(--transition-fast);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            color: #ffffff;
+        }
+
+        .logo-text {
+            font-size: 1.0625rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .logo-text span {
+            color: var(--color-accent);
+        }
+
+        .header-cta {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            padding: 0.5rem 1.125rem;
+            border: 1px solid var(--color-border);
+            border-radius: 100px;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .header-cta:hover {
+            border-color: var(--color-accent);
+            color: var(--color-accent);
+            background-color: rgba(37, 99, 235, 0.04);
+        }
+
+        .header-cta svg {
+            width: 14px;
+            height: 14px;
+            transition: transform var(--transition-fast);
+        }
+
+        .header-cta:hover svg {
+            transform: translateX(2px);
+        }
+
+        /* Hero */
+        .hero {
+            padding: var(--spacing-xxl) 0;
+            background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-background) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+        }
+
+        .hero-content {
+            max-width: 640px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            padding: 0.375rem 0.875rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-headline {
+            font-size: clamp(1.875rem, 5vw, 2.5rem);
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1.2;
+            letter-spacing: -0.035em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .hero-subheadline {
+            font-size: 1.125rem;
+            color: var(--color-text-secondary);
+            line-height: 1.75;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .hero-boundary {
+            font-size: 0.9375rem;
+            color: var(--color-text-muted);
+            background-color: var(--color-background);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--color-accent);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-credibility {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.7;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .hero-credibility svg {
+            width: 18px;
+            height: 18px;
+            color: var(--color-accent);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: #ffffff;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+        }
+
+        .cta-primary svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        .cta-primary:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* Section Base */
+        .section {
+            padding: var(--spacing-xxl) 0;
+            position: relative;
+        }
+
+        .section-alt {
+            background-color: var(--color-surface);
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #0c1322 100%);
+            color: #ffffff;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--spacing-sm);
+            background: rgba(37, 99, 235, 0.08);
+            padding: 0.375rem 0.75rem;
+            border-radius: 100px;
+        }
+
+        .section-dark .section-label {
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .section-heading {
+            font-size: clamp(1.375rem, 3vw, 1.625rem);
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.025em;
+            line-height: 1.3;
+        }
+
+        .section-intro {
+            font-size: 1.0625rem;
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            line-height: 1.75;
+        }
+
+        /* Reality Check Section */
+        .reality-grid {
+            display: grid;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (min-width: 600px) {
+            .reality-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .reality-item {
+            background-color: var(--color-background);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-smooth);
+            position: relative;
+        }
+
+        .reality-item:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .reality-item::before {
+            content: '';
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            width: 8px;
+            height: 8px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            border-radius: 50%;
+        }
+
+        .reality-title {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+        }
+
+        .reality-text {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Positioning Section */
+        .positioning-content {
+            max-width: 620px;
+        }
+
+        .positioning-statement {
+            font-size: 1.1875rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .positioning-statement strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .positioning-principle {
+            display: block;
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-style: italic;
+        }
+
+        /* Deliverables */
+        .deliverables-list {
+            margin-top: var(--spacing-lg);
+        }
+
+        .deliverable-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-xs);
+            background: var(--color-surface);
+            border: 1px solid transparent;
+            transition: all var(--transition-smooth);
+        }
+
+        .deliverable-row:hover {
+            background: var(--color-background);
+            border-color: var(--color-border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (min-width: 540px) {
+            .deliverable-row {
+                grid-template-columns: 200px 1fr;
+                gap: var(--spacing-md);
+                align-items: flex-start;
+            }
+        }
+
+        .deliverable-name {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .deliverable-name::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .deliverable-desc {
+            font-size: 0.9375rem;
+            color: var(--color-text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Use Cases */
+        .use-case-list {
+            margin-top: var(--spacing-lg);
+            display: grid;
+            gap: var(--spacing-sm);
+        }
+
+        @media (min-width: 600px) {
+            .use-case-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .use-case-item {
+            padding: var(--spacing-md);
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .use-case-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-smooth);
+        }
+
+        .use-case-item:hover {
+            border-color: var(--color-accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .use-case-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .use-case-context {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+
+        .use-case-title {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 0.375rem;
+            line-height: 1.4;
+        }
+
+        .use-case-desc {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            line-height: 1.65;
+        }
+
+        /* Fit Section */
+        .fit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (min-width: 600px) {
+            .fit-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .fit-column {
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-smooth);
+        }
+
+        .fit-column:hover {
+            transform: translateY(-2px);
+        }
+
+        .fit-column.yes {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border: 1px solid #86efac;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.1);
+        }
+
+        .fit-column.no {
+            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+            border: 1px solid var(--color-border);
+        }
+
+        .fit-heading {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .fit-column.yes .fit-heading::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #22c55e;
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 50%;
+        }
+
+        .fit-column.no .fit-heading::before {
+            content: '×';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: var(--color-text-muted);
+            color: white;
+            font-size: 0.875rem;
+            border-radius: 50%;
+        }
+
+        .fit-list {
+            list-style: none;
+        }
+
+        .fit-list li {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            padding: 0.5rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+            line-height: 1.55;
+        }
+
+        .fit-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .fit-column.yes .fit-list li::before {
+            background-color: #22c55e;
+        }
+
+        .fit-column.no .fit-list li::before {
+            background-color: var(--color-text-muted);
+        }
+
+        /* Pilot Section */
+        .pilot-container {
+            max-width: 520px;
+        }
+
+        .pilot-structure {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pilot-structure::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+        }
+
+        .pilot-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+            letter-spacing: -0.025em;
+        }
+
+        .pilot-terms {
+            list-style: none;
+            border-top: 1px solid var(--color-border-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pilot-terms li {
+            font-size: 0.875rem;
+            color: var(--color-text-secondary);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--color-border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pilot-terms li span:last-child {
+            color: var(--color-text);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .pilot-price-block {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .pilot-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: -0.03em;
+        }
+
+        .pilot-price-note {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .pilot-note {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border-light);
+            line-height: 1.65;
+            text-align: center;
+        }
+
+        .pilot-structure .cta-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Closing Section */
+        .closing-content {
+            max-width: 520px;
+        }
+
+        .closing-heading {
+            font-size: clamp(1.375rem, 3vw, 1.5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            letter-spacing: -0.025em;
+            line-height: 1.35;
+            color: #ffffff;
+        }
+
+        .closing-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.75;
+        }
+
+        .cta-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            background-color: #ffffff;
+            color: var(--color-primary);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all var(--transition-smooth);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-light svg {
+            width: 18px;
+            height: 18px;
+            color: #25d366;
+        }
+
+        .closing-alt {
+            margin-top: var(--spacing-md);
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .closing-alt a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all var(--transition-fast);
+        }
+
+        .closing-alt a:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        /* Footer */
+        .footer {
+            padding: var(--spacing-lg) 0;
+            border-top: 1px solid var(--color-border);
+            background: var(--color-surface);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-logo {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo svg {
+            width: 14px;
+            height: 14px;
+            color: #ffffff;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .footer-link {
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-link:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-link svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Trust Badges */
+        .trust-indicators {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-border);
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .trust-item svg {
+            width: 14px;
+            height: 14px;
+            color: var(--color-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            :root {
+                --spacing-xxl: 4rem;
+            }
+
+            .pilot-structure {
+                padding: var(--spacing-md);
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-badge {
+                font-size: 0.6875rem;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container container-wide">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <span class="logo-text">VPx<span>Growth</span></span>
+            </a>
+            <a href="#contact" class="header-cta">
+                Discuss a project
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="hero-badge-dot"></span>
+                        Real Estate Sales Pages
+                    </div>
+                    <h1 class="hero-headline">We build project-specific sales pages for real estate developers.</h1>
+                    <p class="hero-subheadline">A single, focused page that sits between your traffic and your sales team. Built to ensure serious buyers get the clarity they need to take the next step.</p>
+                    <p class="hero-boundary">We do not run ads. We do not sell leads. We do not guarantee conversion numbers. Our scope is the page itself.</p>
+                    <p class="hero-credibility">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Built by a team that has delivered project websites for residential, education, and commercial clients.
+                    </p>
+                    <a href="#contact" class="cta-primary">
+                        Discuss a project
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reality Check Section -->
+        <section class="section section-alt">
+            <div class="container">
+                <span class="section-label">Where Funnels Break</span>
+                <h2 class="section-heading">The inquiry problem is rarely the ad.</h2>
+                <p class="section-intro">Traffic arrives. Inquiries come in. But most of them go nowhere. The issue is usually not the source. It is what happens after the click. The page fails to do its job.</p>
+                
+                <div class="reality-grid">
+                    <div class="reality-item">
+                        <h3 class="reality-title">No differentiation in the first scroll</h3>
+                        <p class="reality-text">The visitor sees a page that looks identical to every other project. No reason to stay. No reason to engage. They leave.</p>
+                    </div>
+                    
+                    <div class="reality-item">
+                        <h3 class="reality-title">Information without decision support</h3>
+                        <p class="reality-text">Amenities are listed. Specs are uploaded. But nothing is structured around how a buyer actually evaluates a project. Data without framing does not build intent.</p>
+                    </div>
+                    
+                    <div class="reality-item">
+                        <h3 class="reality-title">Mobile experience treated as secondary</h3>
+                        <p class="reality-text">Majority of traffic is mobile. If the page loads slowly, scrolls poorly, or buries key information, serious buyers exit. They do not troubleshoot.</p>
+                    </div>
+                    
+                    <div class="reality-item">
+                        <h3 class="reality-title">Friction at the point of action</h3>
+                        <p class="reality-text">The visitor is ready to inquire. But the form is buried. The WhatsApp link is missing. The phone number requires scrolling. The moment passes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Positioning Section -->
+        <section class="section section-dark">
+            <div class="container">
+                <div class="positioning-content">
+                    <span class="section-label">Our Role</span>
+                    <p class="positioning-statement">
+                        <strong>This does not generate leads by itself.</strong> It improves the quality of inquiries once traffic exists. Our role is narrow: ensure that serious buyers are not lost due to unclear presentation, poor structure, or avoidable friction.
+                        <span class="positioning-principle">We work on the page. The page is where intent is either captured or abandoned.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deliverables Section -->
+        <section class="section">
+            <div class="container">
+                <span class="section-label">What We Deliver</span>
+                <h2 class="section-heading">A single, project-specific sales page.</h2>
+                <p class="section-intro">Not a template. Not a website. A focused page built for one project, structured to support buyer decision-making.</p>
+                
+                <div class="deliverables-list">
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Project positioning</span>
+                        <span class="deliverable-desc">Clear articulation of what the project offers and who it is for. Answered within the first scroll.</span>
+                    </div>
+                    
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Structured information</span>
+                        <span class="deliverable-desc">Specifications, layouts, and amenities organised around how buyers evaluate, not how developers list.</span>
+                    </div>
+                    
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Location framing</span>
+                        <span class="deliverable-desc">Connectivity and neighbourhood context presented as decision support, not decoration.</span>
+                    </div>
+                    
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Mobile-first build</span>
+                        <span class="deliverable-desc">Designed for how people actually browse. Fast loading, clean layout, easy to act on.</span>
+                    </div>
+                    
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Multiple contact paths</span>
+                        <span class="deliverable-desc">WhatsApp, direct call, inquiry form. Low-friction options for buyers ready to engage.</span>
+                    </div>
+                    
+                    <div class="deliverable-row">
+                        <span class="deliverable-name">Ad-ready technical setup</span>
+                        <span class="deliverable-desc">Clean, fast, structured to receive paid traffic without performance issues.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Use Cases Section -->
+        <section class="section section-alt">
+            <div class="container">
+                <span class="section-label">Typical Scenarios</span>
+                <h2 class="section-heading">When this approach fits.</h2>
+                <p class="section-intro">This is not for every situation. It works when there is a specific need and the project is ready for focused attention.</p>
+                
+                <div class="use-case-list">
+                    <article class="use-case-item">
+                        <p class="use-case-context">Before Ads Launch</p>
+                        <h3 class="use-case-title">You are about to spend on performance marketing.</h3>
+                        <p class="use-case-desc">Before traffic starts, you want a page that is built to convert intent into quality inquiries. Not a placeholder.</p>
+                    </article>
+                    
+                    <article class="use-case-item">
+                        <p class="use-case-context">Page Replacement</p>
+                        <h3 class="use-case-title">Your current page was built quickly or by generalists.</h3>
+                        <p class="use-case-desc">It exists, but it is not performing. You need something sharper, more specific, built for this project.</p>
+                    </article>
+                    
+                    <article class="use-case-item">
+                        <p class="use-case-context">Scaling Spend</p>
+                        <h3 class="use-case-title">You are increasing ad budget on a specific project.</h3>
+                        <p class="use-case-desc">Inquiry volume is up, but quality is inconsistent. The page needs to do more filtering work before inquiries reach sales.</p>
+                    </article>
+                    
+                    <article class="use-case-item">
+                        <p class="use-case-context">New Launch</p>
+                        <h3 class="use-case-title">You are bringing a project to market.</h3>
+                        <p class="use-case-desc">First impressions matter. You want the initial presentation to be precise. No room for a generic page.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fit Section -->
+        <section class="section">
+            <div class="container">
+                <span class="section-label">Fit Assessment</span>
+                <h2 class="section-heading">This is for specific situations.</h2>
+                <p class="section-intro">Clarity upfront prevents wasted time on both sides.</p>
+                
+                <div class="fit-grid">
+                    <div class="fit-column yes">
+                        <p class="fit-heading">This is a good fit if</p>
+                        <ul class="fit-list">
+                            <li>You are launching or actively selling a residential or mixed-use project</li>
+                            <li>You are running ads and not satisfied with inquiry quality</li>
+                            <li>You are planning to scale traffic and want a proper page in place first</li>
+                            <li>You are a developer or sales head who can make decisions directly</li>
+                            <li>You want a focused deliverable, not an ongoing agency relationship</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fit-column no">
+                        <p class="fit-heading">This is not the right fit if</p>
+                        <ul class="fit-list">
+                            <li>You are looking for the lowest-cost option available</li>
+                            <li>You expect guaranteed lead numbers or conversion percentages</li>
+                            <li>You need someone to run ads or manage campaigns</li>
+                            <li>You are not ready to invest in how your project is presented</li>
+                            <li>You are looking for a full-service marketing agency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilot Section -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="pilot-container">
+                    <span class="section-label">Engagement Structure</span>
+                    <div class="pilot-structure">
+                        <h2 class="pilot-title">One project. One page. Clear scope.</h2>
+                        
+                        <ul class="pilot-terms">
+                            <li><span>Scope</span><span>Single project sales page</span></li>
+                            <li><span>Deliverable</span><span>Complete page, ready for traffic</span></li>
+                            <li><span>Payment</span><span>One-time, upfront</span></li>
+                            <li><span>Retainer</span><span>None</span></li>
+                            <li><span>Ad management</span><span>Not included</span></li>
+                            <li><span>Lead guarantees</span><span>None</span></li>
+                        </ul>
+                        
+                        <div class="pilot-price-block">
+                            <p class="pilot-amount">₹15,000</p>
+                            <p class="pilot-price-note">Covers strategy, copy, design, and build.</p>
+                        </div>
+                        
+                        <a href="#contact" class="cta-primary">
+                            Discuss a project
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        
+                        <p class="pilot-note">This is a deliberate starting point. If the work is useful, additional projects can be discussed. No obligation beyond the pilot.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Section -->
+        <section class="section section-dark" id="contact">
+            <div class="container">
+                <div class="closing-content">
+                    <h2 class="closing-heading">If this is relevant to your situation, a short conversation is the next step.</h2>
+                    <p class="closing-text">No pitch. No pressure. A brief discussion to understand your project and determine whether this approach makes sense.</p>
+                    <a href="https://wa.me/916355214384?text=Hi%2C%20I%20am%20interested%20in%20discussing%20a%20project%20sales%20page." class="cta-light" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Message on WhatsApp
+                    </a>
+                    <p class="closing-alt">Or email: <a href="mailto:vpxgrowth@gmail.com">vpxgrowth@gmail.com</a></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </div>
+                    <p class="footer-text">VPxGrowth</p>
+                </div>
+                <a href="mailto:vpxgrowth@gmail.com" class="footer-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    vpxgrowth@gmail.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        const header = document.querySelector('.header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll
+        const revealElements = document.querySelectorAll('.reality-item, .deliverable-row, .use-case-item, .fit-column');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        revealElements.forEach(el => el.classList.add('reveal'));
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+    </script>
+
+</body>
+</html>
